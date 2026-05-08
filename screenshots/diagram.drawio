@@ -90,7 +90,7 @@
         <mxCell id="-G5sqYNaFbncspfMAFaL-3" value="" style="sketch=0;aspect=fixed;html=1;points=[];align=center;image;fontSize=12;image=img/lib/mscae/Docker.svg;" parent="1" vertex="1">
           <mxGeometry x="249.91" y="587.5" width="46.34" height="38" as="geometry" />
         </mxCell>
-        <mxCell id="r-mIFkiKNKntOMGs5Eci-2" value="" style="shape=image;verticalLabelPosition=bottom;labelBackgroundColor=default;verticalAlign=top;aspect=fixed;imageAspect=0;image=https://www.atcomputing.nl/assets/img/atcomputing_white.png;sketch=0;imageBackground=none;" parent="1" vertex="1">
+        <mxCell id="r-mIFkiKNKntOMGs5Eci-2" value="" style="shape=image;verticalLabelPosition=bottom;labelBackgroundColor=default;verticalAlign=top;aspect=fixed;imageAspect=0;image=https://www.hcedu.nl/assets/img/hcedu_white.png;sketch=0;imageBackground=none;" parent="1" vertex="1">
           <mxGeometry x="388.81" y="34" width="266.19" height="86" as="geometry" />
         </mxCell>
         <mxCell id="r-mIFkiKNKntOMGs5Eci-3" value="Orchestration" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#60a917;strokeColor=#2D7600;fontColor=#ffffff;fontSize=20;sketch=0;glass=0;labelBorderColor=none;comic=0;" parent="1" vertex="1">

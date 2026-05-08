@@ -108,10 +108,10 @@ If you want to deploy with Terraform, go for step 3b.
 
 | Variable             | Default value                              | Description                                                                              |
 | -------------------- | ------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| atcomputing_user     | `atcomputing`                              | The user that will be used as admin user of on each instance.                            |
-| public_key           | `~/.ssh/id_rsa.pub`                        | The public key that will be added to the `atcomputing_user` user's authorized_keys file. |
+| hcedu_user     | `hcedu`                              | The user that will be used as admin user of on each instance.                            |
+| public_key           | `~/.ssh/id_rsa.pub`                        | The public key that will be added to the `hcedu_user` user's authorized_keys file. |
 | multipass_instances  | See the multipass `main.yml` variable file | The instances that we will be using.                                                     |
-| multipass_passphrase | `atcomputing`                              | The passphrase used to authenticate against Multipass.                                   |
+| multipass_passphrase | `hcedu`                              | The passphrase used to authenticate against Multipass.                                   |
 
 **Please make sure you have updated your Multipass passphrase accordingly**  
 Use the `multipass set local.passphrase` command.
@@ -211,7 +211,7 @@ ansible-playbook 01_general-server-configuration.yml
 
 | Variable  | Default value            | Description                          |
 | --------- | ------------------------ | ------------------------------------ |
-| demo_fqdn | `demo.atcomputing.local` | The demo FQDN that we will be using. |
+| demo_fqdn | `demo.hcedu.local` | The demo FQDN that we will be using. |
 
 ### Objective
 
@@ -269,7 +269,7 @@ ansible-playbook 03_consul-deployment.yml
 | Variable                        | Default value                               | Description                                                                                                   |
 | ------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | vault_bootstrap_init_local_path | `~/hashi-tokens/vault.master.keys`          | After bootstrapping, this will be saved to the local workstation at this location. **Don't loose this file!** |
-| vault_admin_local_path          | `~/hashi-tokens/atcomputing.vault.password` | After bootstrapping, this will be saved to the local workstation at this location. **Don't loose this file!** |
+| vault_admin_local_path          | `~/hashi-tokens/hcedu.vault.password` | After bootstrapping, this will be saved to the local workstation at this location. **Don't loose this file!** |
 
 ### Objective
 
@@ -277,7 +277,7 @@ This playbook will configure a Vault cluster, where the servers will be running 
 
 The Vault agent listens on TCP port 8200.
 
-After this playbook you should be able to reach the UI through `https://server1:8200` or `https://vault.atcomputing.local` from your local workstation.
+After this playbook you should be able to reach the UI through `https://server1:8200` or `https://vault.hcedu.local` from your local workstation.
 
 ### Screenshot(s)
 
@@ -299,7 +299,7 @@ ansible-playbook 04_vault-deployment.yml
 | -------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | hashicorp_datacenter_name        | `velp`                                            | This datacenter name will be used in both Consul as Nomad (and in the demo jobs).                             |
 | nomad_bootstrap_token_local_path | `~/hashi-tokens/management.nomad.token`           | After bootstrapping, this will be saved to the local workstation at this location. **Don't loose this file!** |
-| nomad_operator_token_local_path  | `~/hashi-tokens/atcomputing-operator.nomad.token` | After bootstrapping, this will be saved to the local workstation at this location. **Don't loose this file!** |
+| nomad_operator_token_local_path  | `~/hashi-tokens/hcedu-operator.nomad.token` | After bootstrapping, this will be saved to the local workstation at this location. **Don't loose this file!** |
 
 ### Objective
 
@@ -364,7 +364,7 @@ This playbook will deploy to and run two jobs on Nomad:
 
 After this playbook you should be able to reach the Traefik UI through `http://client1:8081` from your local workstation.
 
-And you should be able to reach the AT-Demo webapp through `https://demo.atcomputing.local` from your local workstation (HTTP to HTTPS redirection is enabled as well).
+And you should be able to reach the AT-Demo webapp through `https://demo.hcedu.local` from your local workstation (HTTP to HTTPS redirection is enabled as well).
 
 ### Run playbook
 
@@ -645,7 +645,7 @@ job "at-demo" {
       tags = [
         "traefik.enable=true",
         "traefik.http.routers.at-demo.entrypoints=https",
-        "traefik.http.routers.at-demo.rule=Host(`demo.atcomputing.local`)",
+        "traefik.http.routers.at-demo.rule=Host(`demo.hcedu.local`)",
       ]
 
       check {
@@ -708,7 +708,7 @@ $mapped_port = getenv('MAPPED_PORT') ?? "0";
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AT HashiCorp Demo</title>
-  <link rel="shortcut icon" href="https://www.atcomputing.nl/assets/img/favicon.png" type="image/x-icon">
+  <link rel="shortcut icon" href="https://www.hcedu.nl/assets/img/favicon.png" type="image/x-icon">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -750,7 +750,7 @@ None
 
 This playbook will unseal the vault after a service restart / server reboot.
 
-After this playbook you should be able to reach the UI through `https://server1:8200` or `https://vault.atcomputing.local` from your local workstation.
+After this playbook you should be able to reach the UI through `https://server1:8200` or `https://vault.hcedu.local` from your local workstation.
 
 ### Run playbook
 

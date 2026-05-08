@@ -1,22 +1,22 @@
 ---
-atcomputing_user: "atcomputing"
+hcedu_user: "hcedu"
 docker_users:
-  - "{{ atcomputing_user }}"
+- "{{ hcedu_user }}"
 
 pip_install_packages:
-  - name: docker
-  - name: hvac
-  - name: python-nomad
+- name: docker
+- name: hvac
+- name: python-nomad
 
 basic_apt_packages:
-  - atop
-  - curl
-  - jq
-  - lynx
-  - tree
-  - unattended-upgrades
-  - vim
+- atop
+- curl
+- jq
+- lynx
+- tree
+- unattended-upgrades
+- nano
 
-timezone: "Europe/Amsterdam"
+timezone: "America/Chicago"
 
-demo_fqdn: "demo.atcomputing.local"
+demo_fqdn: "demo.hcedu.local"

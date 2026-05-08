@@ -4,5 +4,5 @@ hashicorp_product_selection:
   - nomad
   - vault
 
-hashicorp_datacenter_name: "velp"
-token_directory: "~/hashi-tokens"
+hashicorp_datacenter_name: "dc1"
+token_directory: "{{ playbook_dir }}/tokens"
