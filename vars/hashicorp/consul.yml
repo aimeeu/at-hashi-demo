@@ -24,7 +24,7 @@ consul_tls_client_certificate_days: "1827"
 consul_bootstrapped_true_file: "{{ consul_data_directory }}/bootstrapped.true"
 consul_bootstrap_token_local_path: "{{ token_directory }}/management.consul.token"
 
-consul_cni_plugin_url: "https://github.com/containernetworking/plugins/releases/download/v1.0.1/cni-plugins-linux-amd64-v1.0.1.tgz"
+consul_cni_plugin_url: "https://github.com/containernetworking/plugins/releases/download/v1.9.1/cni-plugins-linux-amd64-v1.9.1.tgz"
 consul_cni_target_directory: "/opt/cni/bin"
 consul_cni_sysctl_settings:
   - key: "net.bridge.bridge-nf-call-arptables"

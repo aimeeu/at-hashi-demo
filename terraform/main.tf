@@ -1,6 +1,27 @@
+# Generate a new SSH key pair for AWS
+resource "tls_private_key" "ssh_key" {
+  algorithm = "RSA"
+  rsa_bits  = 4096
+}
+
+# Create AWS key pair using the generated public key
 resource "aws_key_pair" "key" {
   key_name   = "${var.first_name}-hashi-key"
-  public_key = file(var.public_key)
+  public_key = tls_private_key.ssh_key.public_key_openssh
+}
+
+# Store the private key in the Ansible playbook directory
+resource "local_file" "private_key" {
+  content         = tls_private_key.ssh_key.private_key_pem
+  filename        = "../ansible_ssh_key.pem"
+  file_permission = "0600"
+}
+
+# Store the public key in the Ansible playbook directory
+resource "local_file" "public_key" {
+  content         = tls_private_key.ssh_key.public_key_openssh
+  filename        = "../ansible_ssh_key.pub"
+  file_permission = "0644"
 }
 
 resource "aws_instance" "servers" {
@@ -15,16 +36,16 @@ resource "aws_instance" "servers" {
 
   provisioner "remote-exec" {
     inline = [
-      "sudo adduser --disabled-password --gecos '' ${var.atcomputing_user}",
-      "sudo mkdir -p /home/${var.atcomputing_user}/.ssh",
-      "sudo touch /home/${var.atcomputing_user}/.ssh/authorized_keys",
-      "sudo echo '${file(var.public_key)}' > authorized_keys",
-      "sudo mv authorized_keys /home/${var.atcomputing_user}/.ssh",
-      "sudo chown -R ${var.atcomputing_user}:${var.atcomputing_user} /home/${var.atcomputing_user}/.ssh",
-      "sudo chmod 700 /home/${var.atcomputing_user}/.ssh",
-      "sudo chmod 600 /home/${var.atcomputing_user}/.ssh/authorized_keys",
-      "sudo usermod -aG sudo ${var.atcomputing_user}",
-      "sudo echo '${var.atcomputing_user} ALL=(ALL) NOPASSWD:ALL' | sudo tee -a /etc/sudoers.d/90-cloud-init-users",
+      "sudo adduser --disabled-password --gecos '' ${var.hcedu_user}",
+      "sudo mkdir -p /home/${var.hcedu_user}/.ssh",
+      "sudo touch /home/${var.hcedu_user}/.ssh/authorized_keys",
+      "sudo echo '${tls_private_key.ssh_key.public_key_openssh}' > authorized_keys",
+      "sudo mv authorized_keys /home/${var.hcedu_user}/.ssh",
+      "sudo chown -R ${var.hcedu_user}:${var.hcedu_user} /home/${var.hcedu_user}/.ssh",
+      "sudo chmod 700 /home/${var.hcedu_user}/.ssh",
+      "sudo chmod 600 /home/${var.hcedu_user}/.ssh/authorized_keys",
+      "sudo usermod -aG sudo ${var.hcedu_user}",
+      "sudo echo '${var.hcedu_user} ALL=(ALL) NOPASSWD:ALL' | sudo tee -a /etc/sudoers.d/90-cloud-init-users",
       "sudo hostnamectl set-hostname ${self.tags.Name}"
     ]
 
@@ -32,7 +53,7 @@ resource "aws_instance" "servers" {
       type        = "ssh"
       host        = self.public_ip
       user        = "ubuntu"
-      private_key = file(var.private_key)
+      private_key = tls_private_key.ssh_key.private_key_pem
     }
   }
 
@@ -50,16 +71,16 @@ resource "aws_instance" "clients" {
 
   provisioner "remote-exec" {
     inline = [
-      "sudo adduser --disabled-password --gecos '' ${var.atcomputing_user}",
-      "sudo mkdir -p /home/${var.atcomputing_user}/.ssh",
-      "sudo touch /home/${var.atcomputing_user}/.ssh/authorized_keys",
-      "sudo echo '${file(var.public_key)}' > authorized_keys",
-      "sudo mv authorized_keys /home/${var.atcomputing_user}/.ssh",
-      "sudo chown -R ${var.atcomputing_user}:${var.atcomputing_user} /home/${var.atcomputing_user}/.ssh",
-      "sudo chmod 700 /home/${var.atcomputing_user}/.ssh",
-      "sudo chmod 600 /home/${var.atcomputing_user}/.ssh/authorized_keys",
-      "sudo usermod -aG sudo ${var.atcomputing_user}",
-      "sudo echo '${var.atcomputing_user} ALL=(ALL) NOPASSWD:ALL' | sudo tee -a /etc/sudoers.d/90-cloud-init-users",
+      "sudo adduser --disabled-password --gecos '' ${var.hcedu_user}",
+      "sudo mkdir -p /home/${var.hcedu_user}/.ssh",
+      "sudo touch /home/${var.hcedu_user}/.ssh/authorized_keys",
+      "sudo echo '${tls_private_key.ssh_key.public_key_openssh}' > authorized_keys",
+      "sudo mv authorized_keys /home/${var.hcedu_user}/.ssh",
+      "sudo chown -R ${var.hcedu_user}:${var.hcedu_user} /home/${var.hcedu_user}/.ssh",
+      "sudo chmod 700 /home/${var.hcedu_user}/.ssh",
+      "sudo chmod 600 /home/${var.hcedu_user}/.ssh/authorized_keys",
+      "sudo usermod -aG sudo ${var.hcedu_user}",
+      "sudo echo '${var.hcedu_user} ALL=(ALL) NOPASSWD:ALL' | sudo tee -a /etc/sudoers.d/90-cloud-init-users",
       "sudo hostnamectl set-hostname ${self.tags.Name}"
     ]
 
@@ -67,7 +88,7 @@ resource "aws_instance" "clients" {
       type        = "ssh"
       host        = self.public_ip
       user        = "ubuntu"
-      private_key = file(var.private_key)
+      private_key = tls_private_key.ssh_key.private_key_pem
     }
   }
 

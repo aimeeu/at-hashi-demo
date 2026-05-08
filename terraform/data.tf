@@ -1,15 +1,18 @@
 data "aws_ami" "ubuntu" {
-  most_recent = true
-
   filter {
     name   = "name"
-    values = ["ubuntu/images/hvm-ssd/ubuntu-focal-20.04-amd64-server-*"]
+    values = ["hc-base-ubuntu-2404-amd64-*"]
   }
-
   filter {
     name   = "virtualization-type"
     values = ["hvm"]
+  }  
+  filter {
+    name   = "state"
+    values = ["available"]
   }
 
-  owners = ["099720109477"]
+  owners      = ["888995627335"] # ami-prod account
+  most_recent = true
+
 }
